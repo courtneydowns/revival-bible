@@ -12,6 +12,7 @@ import CharacterWorkspace from './CharacterWorkspace'
 import WritingGuide from './WritingGuide'
 import DecisionsTracker from './DecisionsTracker'
 import QuestionsLog from './QuestionsLog'
+import SearchModal from './SearchModal'
 
 function PlaceholderView({ label, sub }) {
   return (
@@ -26,7 +27,18 @@ function PlaceholderView({ label, sub }) {
 }
 
 export default function AppShell() {
-  const { activeView, needsApiKey, settingsOpen } = useStore()
+  const { activeView, needsApiKey, settingsOpen, searchOpen, setSearchOpen } = useStore()
+
+  React.useEffect(() => {
+    const handler = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+        e.preventDefault()
+        setSearchOpen(true)
+      }
+    }
+    window.addEventListener('keydown', handler)
+    return () => window.removeEventListener('keydown', handler)
+  }, [setSearchOpen])
   if (needsApiKey) return <ApiKeySetup />
 
   const views = {
@@ -49,6 +61,7 @@ export default function AppShell() {
       </div>
       <StatusBar />
       {settingsOpen && <SettingsModal />}
+      {searchOpen && <SearchModal />}
       <Toast />
     </div>
   )
