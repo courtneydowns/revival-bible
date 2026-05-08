@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-electron/
+out/
+release/
+
+# Secrets
+.env
+.env.*
+electron/main/revival.config
+
+# Database (runtime state, not source)
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs
+logs/
+*.log
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Archive — large, never needs Claude context
+REVIVAL_PHASE_ARCHIVE.md
